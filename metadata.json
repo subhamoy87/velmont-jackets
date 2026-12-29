@@ -1,0 +1,6 @@
+{
+  "name": "VELMONT",
+  "description": "European luxury leather jackets crafted in Cyprus. Built to be timeless.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
