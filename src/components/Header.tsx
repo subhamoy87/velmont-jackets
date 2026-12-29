@@ -33,6 +33,22 @@ export function Header({
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onResize = () => {
+      if (window.innerWidth >= 768) setMobileMenuOpen(false);
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('resize', onResize);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [mobileMenuOpen]);
+
   const handleNavCollection = (category: CollectionCategory) => {
     onSelectCategory(category);
     onNavigateSection('collection');
@@ -173,7 +189,7 @@ export function Header({
       {mobileMenuOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="md:hidden border-t border-[#DED7CC] bg-[#F6F3EE] px-5 py-5 text-[#141414] animate-fade-in"
+          className="md:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-[#DED7CC] bg-[#F6F3EE] px-5 py-5 text-[#141414] animate-fade-in"
         >
           <div className="flex flex-col gap-1">
             <button

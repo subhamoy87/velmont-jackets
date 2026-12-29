@@ -334,11 +334,11 @@ export function AdminProductEditor({
       onClick={onClose}
     >
       <div
-        className="flex h-full w-full max-w-[1680px] flex-col overflow-hidden bg-[#F6F3EE] text-[#141414] border-[#DED7CC] xl:border shadow-2xl"
+        className="flex h-[100dvh] xl:h-full w-full max-w-[1680px] flex-col overflow-hidden bg-[#F6F3EE] text-[#141414] border-[#DED7CC] xl:border shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Editor header */}
-        <div className="flex shrink-0 items-center justify-between border-b border-[#DED7CC] bg-[#F6F3EE] px-6 py-2.5">
+        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#DED7CC] bg-[#F6F3EE] px-4 sm:px-6 py-2.5">
           <div className="flex items-baseline gap-3 min-w-0">
             <p className="text-[11px] font-medium tracking-[0.14em] uppercase text-[#785F34] shrink-0">
               Catalog Studio
@@ -369,7 +369,7 @@ export function AdminProductEditor({
           id="admin-product-form"
           onSubmit={handleSubmit}
           noValidate
-          className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-6 py-3"
+          className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-4 sm:px-6 py-3"
         >
           <div className="grid grid-cols-1 gap-5 xl:grid-cols-12 xl:items-start">
             {/* Column 1: Card Preview, Primary Photo & Framing, European Sizes */}
@@ -949,7 +949,7 @@ export function AdminProductEditor({
         </form>
 
         {/* Footer action bar */}
-        <div className="flex shrink-0 items-center justify-between gap-3 border-t border-[#DED7CC] bg-[#EFEAE1] px-6 py-2.5">
+        <div className="flex shrink-0 items-center justify-between gap-3 border-t border-[#DED7CC] bg-[#EFEAE1] px-4 sm:px-6 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))]">
           <button
             type="button"
             onClick={onClose}

@@ -12,7 +12,7 @@ export function AtelierSection() {
         <div className="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Editorial craft photograph */}
           <div className="lg:col-span-7">
-            <div className="relative h-full min-h-[300px] sm:min-h-[420px] overflow-hidden bg-[#1F1E1C]">
+            <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden bg-[#1F1E1C] lg:aspect-auto lg:h-full lg:min-h-[420px]">
               <SafeImage
                 src={ATELIER_MEDIA.image}
                 alt={ATELIER_MEDIA.alt}

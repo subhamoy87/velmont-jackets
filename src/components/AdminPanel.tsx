@@ -251,13 +251,13 @@ export function AdminPanel({
     <div className="min-h-screen bg-[#F6F3EE] text-[#141414] flex flex-col">
       {/* Top House Admin Header */}
       <header className="sticky top-0 z-30 border-b border-[#DED7CC] bg-[#F6F3EE]/95 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
-          <div className="flex items-center gap-4">
-            <span className="font-serif text-[18px] tracking-[0.22em] text-[#141414]">
+        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-2 sm:gap-4 px-4 sm:px-8 lg:px-10">
+          <div className="flex min-w-0 items-center gap-2.5 sm:gap-4">
+            <span className="font-serif text-[16px] sm:text-[18px] tracking-[0.16em] sm:tracking-[0.22em] whitespace-nowrap shrink-0 text-[#141414]">
               VELMONT
             </span>
-            <span aria-hidden="true" className="h-4 w-px bg-[#CFC7BA]" />
-            <span className="text-[11px] font-medium tracking-[0.14em] uppercase text-[#785F34]">
+            <span aria-hidden="true" className="h-4 w-px shrink-0 bg-[#CFC7BA]" />
+            <span className="truncate text-[10.5px] sm:text-[11px] font-medium tracking-[0.1em] sm:tracking-[0.14em] uppercase whitespace-nowrap text-[#785F34]">
               House Admin
             </span>
           </div>
@@ -494,6 +494,14 @@ export function AdminPanel({
                   </h1>
                 </div>
                 <div className="flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={openNewEditor}
+                    className="inline-flex sm:hidden items-center gap-1.5 bg-[#141414] px-3.5 py-2 text-[12px] font-medium tracking-[0.06em] text-[#F6F3EE] cursor-pointer hover:bg-[#2B2927] transition-colors"
+                  >
+                    <Plus className="h-3.5 w-3.5" strokeWidth={1.8} />
+                    <span>Add Jacket</span>
+                  </button>
                   {confirmResetCatalog ? (
                     <div className="flex items-center gap-2 border border-[#9E2A2B]/40 bg-[#FBECEB] px-3 py-1.5 text-[12px]">
                       <span className="text-[#9E2A2B]">Restore default catalog?</span>

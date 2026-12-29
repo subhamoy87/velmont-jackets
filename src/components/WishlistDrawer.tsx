@@ -31,7 +31,7 @@ export function WishlistDrawer({
       onClick={onClose}
     >
       <div
-        className="flex h-full w-full max-w-[420px] flex-col bg-[#F6F3EE] text-[#141414] animate-drawer-right"
+        className="flex h-[100dvh] w-full max-w-[420px] flex-col bg-[#F6F3EE] text-[#141414] animate-drawer-right"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-[#DED7CC] px-6 py-5">

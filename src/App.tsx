@@ -214,6 +214,16 @@ export default function App() {
   }, [adminOpen, sizeGuideOpen, selectedProduct, bagOpen, wishlistOpen]);
 
   useEffect(() => {
+    const hasOverlay = !adminOpen && (Boolean(selectedProduct) || bagOpen || wishlistOpen || sizeGuideOpen);
+    if (!hasOverlay) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [adminOpen, selectedProduct, bagOpen, wishlistOpen, sizeGuideOpen]);
+
+  useEffect(() => {
     if (!toastMessage) return;
     const timer = window.setTimeout(() => setToastMessage(null), 2800);
     return () => window.clearTimeout(timer);
@@ -448,7 +458,7 @@ export default function App() {
           <div
             role="status"
             aria-live="polite"
-            className="fixed bottom-6 left-1/2 z-[70] -translate-x-1/2 bg-[#141414] px-5 py-3 text-[13px] tracking-[0.03em] text-[#F6F3EE] shadow-lg animate-slide-up whitespace-nowrap"
+            className="fixed bottom-6 left-1/2 z-[70] w-[calc(100vw-2rem)] max-w-md -translate-x-1/2 bg-[#141414] px-5 py-3 text-center text-[13px] tracking-[0.03em] text-[#F6F3EE] shadow-lg animate-slide-up sm:w-auto sm:max-w-none sm:whitespace-nowrap"
           >
             {toastMessage}
           </div>
@@ -563,7 +573,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 bg-[#141414] px-5 py-3 text-[13px] tracking-[0.03em] text-[#F6F3EE] shadow-lg animate-slide-up whitespace-nowrap"
+          className="fixed bottom-6 left-1/2 z-50 w-[calc(100vw-2rem)] max-w-md -translate-x-1/2 bg-[#141414] px-5 py-3 text-center text-[13px] tracking-[0.03em] text-[#F6F3EE] shadow-lg animate-slide-up sm:w-auto sm:max-w-none sm:whitespace-nowrap"
         >
           {toastMessage}
         </div>

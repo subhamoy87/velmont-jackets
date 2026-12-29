@@ -178,7 +178,7 @@ export function Footer({
                       if (error) setError('');
                     }}
                     placeholder="your.email@domain.eu"
-                    className="w-full bg-transparent text-[14px] text-[#F6F3EE] placeholder:text-[#8E8679] focus:outline-none"
+                    className="w-full min-w-0 bg-transparent text-[16px] sm:text-[14px] text-[#F6F3EE] placeholder:text-[#8E8679] focus:outline-none"
                   />
                   <button
                     type="submit"

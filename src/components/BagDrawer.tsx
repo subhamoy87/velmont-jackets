@@ -118,7 +118,7 @@ export function BagDrawer({
       onClick={handleClose}
     >
       <div
-        className="flex h-full w-full max-w-[460px] flex-col bg-[#F6F3EE] text-[#141414] animate-drawer-right"
+        className="flex h-[100dvh] w-full max-w-[460px] flex-col bg-[#F6F3EE] text-[#141414] animate-drawer-right"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -268,7 +268,7 @@ export function BagDrawer({
                 </div>
 
                 {/* Summary footer */}
-                <div className="border-t border-[#DED7CC] bg-[#F6F3EE] px-6 py-5">
+                <div className="shrink-0 border-t border-[#DED7CC] bg-[#F6F3EE] px-5 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-6">
                   <div className="space-y-2 text-[13.5px]">
                     <div className="flex justify-between text-[#5C574F]">
                       <span>Subtotal</span>
@@ -305,7 +305,7 @@ export function BagDrawer({
 
         {step === 'checkout' && (
           <form onSubmit={handleSubmitOrder} noValidate className="flex flex-1 flex-col overflow-hidden">
-            <div className="flex-1 overflow-y-auto px-6 py-5 space-y-4">
+            <div className="flex-1 min-h-0 overflow-y-auto px-5 py-5 space-y-4 sm:px-6">
               <p className="text-[13px] text-[#5C574F]">
                 Complete delivery details for insured dispatch from our Limassol, Cyprus atelier.
               </p>
@@ -459,7 +459,7 @@ export function BagDrawer({
                     type="button"
                     onClick={() => handleField('paymentMethod', 'card')}
                     aria-pressed={form.paymentMethod === 'card'}
-                    className={`border py-2.5 text-[12px] font-medium cursor-pointer transition-colors ${
+                    className={`border px-2 py-2.5 text-[11.5px] sm:text-[12px] font-medium leading-tight cursor-pointer transition-colors ${
                       form.paymentMethod === 'card'
                         ? 'border-[#141414] bg-[#141414] text-[#F6F3EE]'
                         : 'border-[#D1C9BC] text-[#141414] hover:border-[#141414]'
@@ -471,7 +471,7 @@ export function BagDrawer({
                     type="button"
                     onClick={() => handleField('paymentMethod', 'cod')}
                     aria-pressed={form.paymentMethod === 'cod'}
-                    className={`border py-2.5 text-[12px] font-medium cursor-pointer transition-colors ${
+                    className={`border px-2 py-2.5 text-[11.5px] sm:text-[12px] font-medium leading-tight cursor-pointer transition-colors ${
                       form.paymentMethod === 'cod'
                         ? 'border-[#141414] bg-[#141414] text-[#F6F3EE]'
                         : 'border-[#D1C9BC] text-[#141414] hover:border-[#141414]'
@@ -486,7 +486,7 @@ export function BagDrawer({
               </div>
             </div>
 
-            <div className="border-t border-[#DED7CC] bg-[#F6F3EE] px-6 py-5">
+            <div className="shrink-0 border-t border-[#DED7CC] bg-[#F6F3EE] px-5 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-6">
               <div className="mb-4 flex items-center justify-between text-[15px] font-medium">
                 <span>Order Total</span>
                 <span className="tabular-nums">{formatEUR(summary.totalEur)}</span>
@@ -502,7 +502,7 @@ export function BagDrawer({
         )}
 
         {step === 'confirmation' && displayReceipt && (
-          <div className="flex flex-1 flex-col overflow-y-auto px-6 py-8">
+          <div className="flex flex-1 min-h-0 flex-col overflow-y-auto px-5 pt-8 pb-[max(2rem,env(safe-area-inset-bottom))] sm:px-6">
             <div className="flex items-center gap-3 text-[#785F34]">
               <CheckCircle2 className="h-6 w-6" strokeWidth={1.6} />
               <span className="text-[12px] font-medium tracking-[0.12em] uppercase">

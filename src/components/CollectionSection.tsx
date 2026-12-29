@@ -122,9 +122,9 @@ export function CollectionSection({
 
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
             {/* Inline expandable search */}
-            <div className="relative flex items-center">
+            <div className={`relative flex items-center ${searchOpen || searchQuery ? 'w-full sm:w-auto' : ''}`}>
               {searchOpen || searchQuery ? (
-                <div className="flex items-center border-b border-[#141414] pb-1">
+                <div className="flex w-full sm:w-auto items-center border-b border-[#141414] pb-1">
                   <Search
                     className="mr-2 h-3.5 w-3.5 text-[#5C574F] shrink-0"
                     strokeWidth={1.6}
@@ -139,7 +139,7 @@ export function CollectionSection({
                     value={searchQuery}
                     onChange={(e) => onSearchChange(e.target.value)}
                     placeholder="Search jacket or leather..."
-                    className="w-44 sm:w-52 bg-transparent text-[13px] text-[#141414] placeholder:text-[#787268] focus:outline-none"
+                    className="w-full min-w-0 sm:w-52 bg-transparent text-[16px] sm:text-[13px] text-[#141414] placeholder:text-[#787268] focus:outline-none"
                   />
                   <button
                     type="button"
@@ -148,7 +148,7 @@ export function CollectionSection({
                       onSearchChange('');
                       onToggleSearch(false);
                     }}
-                    className="ml-1 text-[#5C574F] hover:text-[#141414] cursor-pointer"
+                    className="ml-1 shrink-0 text-[#5C574F] hover:text-[#141414] cursor-pointer"
                   >
                     <X className="h-3.5 w-3.5" strokeWidth={1.6} />
                   </button>
