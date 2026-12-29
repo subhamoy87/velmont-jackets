@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 interface SafeImageProps {
   src: string;
@@ -7,6 +7,19 @@ interface SafeImageProps {
   style?: React.CSSProperties;
   loading?: 'eager' | 'lazy';
   fallbackLabel?: string;
+}
+
+export function resolveAssetUrl(src: string): string {
+  if (!src) return src;
+  if (/^(https?:|data:|blob:|\.\.?\/)/.test(src)) {
+    return src;
+  }
+  if (src.startsWith('/')) {
+    const base = import.meta.env.BASE_URL || './';
+    const normalizedBase = base.endsWith('/') ? base.slice(0, -1) : base;
+    return `${normalizedBase}${src}`;
+  }
+  return src;
 }
 
 export function SafeImage({
@@ -18,6 +31,11 @@ export function SafeImage({
   fallbackLabel = 'VELMONT',
 }: SafeImageProps) {
   const [failed, setFailed] = useState(false);
+  const resolvedSrc = resolveAssetUrl(src);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [resolvedSrc]);
 
   if (failed) {
     return (
@@ -38,7 +56,7 @@ export function SafeImage({
 
   return (
     <img
-      src={src}
+      src={resolvedSrc}
       alt={alt}
       loading={loading}
       referrerPolicy="no-referrer"
